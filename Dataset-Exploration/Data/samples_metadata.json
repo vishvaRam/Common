@@ -1,0 +1,141 @@
+[
+  {
+    "sample_id": 1,
+    "source": "FUNSD",
+    "doc_id": "88057519",
+    "page_index": 0,
+    "image_size": [
+      777,
+      1000
+    ],
+    "question": "What is the brand name?",
+    "answer": "Satin Filter 100's",
+    "qwen_answer_bbox_0_1000": [
+      [
+        538,
+        266,
+        603,
+        294
+      ],
+      [
+        785,
+        618,
+        828,
+        631
+      ],
+      [
+        869,
+        318,
+        938,
+        341
+      ]
+    ],
+    "raw_image_file": "01_funsd_raw.png",
+    "annotated_image_file": "01_funsd_annotated.png",
+    "word_ocr_count": 41
+  },
+  {
+    "sample_id": 2,
+    "source": "SP-DocVQA",
+    "doc_id": "fnwb0054_1",
+    "page_index": 0,
+    "image_size": [
+      1692,
+      2245
+    ],
+    "question": "what is the date mentioned in the document?",
+    "answer": "February 2",
+    "qwen_answer_bbox_0_1000": [
+      [
+        480,
+        122,
+        562,
+        138
+      ],
+      [
+        567,
+        122,
+        579,
+        135
+      ]
+    ],
+    "raw_image_file": "02_sp-docvqa_raw.png",
+    "annotated_image_file": "02_sp-docvqa_annotated.png",
+    "word_ocr_count": 108
+  },
+  {
+    "sample_id": 3,
+    "source": "MP-DocVQA",
+    "doc_id": "kpjw0023",
+    "page_index": 0,
+    "image_size": [
+      1692,
+      2245
+    ],
+    "question": "what is the RJR brand mentioned ?",
+    "answer": "WINSTON",
+    "qwen_answer_bbox_0_1000": [
+      [
+        257,
+        214,
+        349,
+        226
+      ]
+    ],
+    "raw_image_file": "03_mp-docvqa_raw.png",
+    "annotated_image_file": "03_mp-docvqa_annotated.png",
+    "word_ocr_count": 0
+  },
+  {
+    "sample_id": 4,
+    "source": "deepform",
+    "doc_id": "473584-mcmahon-oct2_oct8-ord221-orig-13476456070077-_-pdf",
+    "page_index": 1,
+    "image_size": [
+      2550,
+      3301
+    ],
+    "question": "What is the value for Gross Amount?",
+    "answer": "$104,450.00",
+    "qwen_answer_bbox_0_1000": [
+      [
+        895,
+        477,
+        967,
+        486
+      ]
+    ],
+    "raw_image_file": "04_deepform_raw.png",
+    "annotated_image_file": "04_deepform_annotated.png",
+    "word_ocr_count": 0
+  },
+  {
+    "sample_id": 5,
+    "source": "vrdu-registration-form",
+    "doc_id": "20140725_Burson-Marsteller, LLC (Washington, DC)_Amendment_Amendment",
+    "page_index": 1,
+    "image_size": [
+      2521,
+      3299
+    ],
+    "question": "What is the signer's name?",
+    "answer": "Sharon Balkam",
+    "qwen_answer_bbox_0_1000": [
+      [
+        548,
+        222,
+        595,
+        231
+      ],
+      [
+        599,
+        221,
+        646,
+        230
+      ]
+    ],
+    "raw_image_file": "05_vrdu_raw.png",
+    "annotated_image_file": "05_vrdu_annotated.png",
+    "word_ocr_count": 0
+  }
+]

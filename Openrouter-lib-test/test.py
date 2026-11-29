@@ -10,49 +10,39 @@ client = OpenAI(
     api_key=os.getenv("OPENROUTER_API_KEY"),
 )
 
+# A harder prompt so the model actually needs the extra reasoning budget
+PROMPT = (
+    "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. "
+    "Also, if 5 machines take 5 minutes to make 5 widgets, how long would 100 machines "
+    "take to make 100 widgets? Solve both and explain why people get them wrong."
+)
 
-def print_response(turn: int, message) -> None:
-    print(f"\n{'=' * 15} Turn {turn} {'=' * 15}")
+for effort in ["none", "low", "high"]:
+    response = client.chat.completions.create(
+        model="tencent/hy4-flash",
+        messages=[{"role": "user", "content": PROMPT}],
+        # Note: OpenRouter translates top-level `reasoning_effort`, or you can use:
+        # extra_body={"reasoning": {"effort": effort}}
+        reasoning_effort=effort,
+    )
 
-    # Extract clean text from reasoning_details
-    details = getattr(message, "reasoning_details", None) or []
-    reasoning = "\n".join(
-        item.get("text", "") for item in details if item.get("type") == "reasoning.text"
+    msg = response.choices[0].message
+    usage = response.usage
+
+    # Extract reasoning token count
+    details = getattr(usage, "completion_tokens_details", None)
+    reasoning_tokens = getattr(details, "reasoning_tokens", 0) if details else 0
+
+    # Extract reasoning text length
+    r_details = getattr(msg, "reasoning_details", None) or []
+    reasoning_text = "\n".join(
+        item.get("text", "")
+        for item in r_details
+        if item.get("type") == "reasoning.text"
     ).strip()
 
-    if reasoning:
-        print(f"[Reasoning]\n{reasoning}\n")
-
-    print(f"[Answer]\n{message.content}")
-
-
-# Turn 1
-messages = [{"role": "user", "content": "How many r's are in the word 'strawberry'?"}]
-
-response1 = client.chat.completions.create(
-    model="tencent/hy4-flash",
-    messages=messages,
-    extra_body={"reasoning": {"enabled": True}},
-)
-msg1 = response1.choices[0].message
-print_response(1, msg1)
-
-# Turn 2 (preserve reasoning_details)
-messages.extend(
-    [
-        {
-            "role": "assistant",
-            "content": msg1.content,
-            "reasoning_details": msg1.reasoning_details,
-        },
-        {"role": "user", "content": "Are you sure? Think carefully."},
-    ]
-)
-
-response2 = client.chat.completions.create(
-    model="tencent/hy4-flash",
-    messages=messages,
-    extra_body={"reasoning": {"enabled": True}},
-)
-msg2 = response2.choices[0].message
-print_response(2, msg2)
+    print(f"\n{'=' * 15} Effort: {effort.upper()} {'=' * 15}")
+    print(f"Reasoning Tokens : {reasoning_tokens}")
+    print(f"Total Completion : {usage.completion_tokens}")
+    print(f"Reasoning Chars  : {len(reasoning_text)}")
+    print(f"Answer Preview   : {msg.content[:120].replace(chr(10), ' ')}...")
